@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Codex Relink</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <div class="page">
+    <div class="toolbar">
+      <label class="upload">
+        <input id="fileInput" type="file" accept=".txt,text/plain">
+        导入
+      </label>
+      <label class="upload">
+        <input id="proxyFileInput" type="file" accept=".yaml,.yml,.json,.txt">
+        导入代理
+      </label>
+      <label class="inline-field">
+        进程数
+        <input id="workersInput" type="number" min="1" max="16" value="2">
+      </label>
+      
+      <button id="refreshQuotaBtn">刷新额度</button>
+      <button id="renewBtn">重新连接 Codex</button>
+      <button id="stopBtn">结束</button>
+      <button id="clearAccountsBtn">清空账号</button>
+      <button id="exportBtn">导出sub2</button>
+    </div>
+    <div class="tabs">
+      <button class="tab-btn active" data-tab="accountsTab">账号</button>
+      <button class="tab-btn" data-tab="proxyTab">代理</button>
+    </div>
+    <div class="tab-panel active" id="accountsTab">
+      <div class="summary" id="summary"></div>
+      <div class="layout">
+        <div class="panel table-shell">
+          <div class="table-scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>row</th>
+                  <th>status</th>
+                  <th>email</th>
+                  <th>plan</th>
+                  <th>到期</th>
+                  <th>5h</th>
+                  <th>7d</th>
+                  <th>token到期</th>
+                  <th>error</th>
+                </tr>
+              </thead>
+              <tbody id="rows"></tbody>
+            </table>
+          </div>
+          <div class="pager">
+            <button id="prevPageBtn">上一页</button>
+            <span id="pageInfo"></span>
+            <label>
+              每页
+              <select id="pageSizeSelect">
+                <option value="10">10</option>
+                <option value="20" selected>20</option>
+                <option value="50">50</option>
+                <option value="100">100</option>
+              </select>
+            </label>
+            <button id="nextPageBtn">下一页</button>
+          </div>
+        </div>
+        <div class="panel log-shell">
+          <div class="log-panel" id="logs"></div>
+        </div>
+      </div>
+    </div>
+    <div class="tab-panel" id="proxyTab">
+      <div class="proxy-layout">
+        <div class="panel proxy-sidebar">
+          <div class="proxy-section-title">分组</div>
+          <div class="proxy-groups" id="proxyGroupRadios"></div>
+          <div class="proxy-meta proxy-meta-sidebar">
+            <span id="proxyConfigInfo"></span>
+            <span id="proxyNodesInfo"></span>
+            <span id="selectedProxyInfo"></span>
+          </div>
+        </div>
+        <div class="panel proxy-main">
+          <div class="proxy-section-title">节点</div>
+          <div class="proxy-node-tip">左侧切分组，右侧多选节点。不会自动替你选。</div>
+          <div class="proxy-node-summary" id="proxyNodeSummary"></div>
+          <div class="proxy-nodes-grid" id="proxyNodesSelect"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
